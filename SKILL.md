@@ -3,6 +3,20 @@ name: veed-fabric
 description: Generate talking head videos from a photo using VEED Fabric 1.0. Triggers on mentions of "veed", "fabric", or "talking video". Turns a headshot + audio or text script into a lip-synced MP4 video via fal.ai.
 metadata:
   tags: veed, fabric, video, talking-head, lip-sync, avatar, fal
+  credentials:
+    - name: FAL_KEY
+      description: fal.ai API key from https://fal.ai/dashboard/keys
+      required: true
+  dependencies:
+    - name: curl
+      description: HTTP requests to fal.ai API
+      required: true
+    - name: jq
+      description: JSON parsing of API responses
+      required: true
+    - name: file
+      description: MIME type detection for local file uploads
+      required: true
 ---
 
 # VEED Fabric — Talking Video Generator
@@ -31,6 +45,18 @@ FAL_KEY environment variable not found.
 ```
 
 **MUST NOT** proceed without a valid key. **MUST NOT** ask the user to provide the key inline.
+
+### System dependencies
+
+**MUST** check that `curl`, `jq`, and `file` commands are available. If any are missing, tell the user which ones to install.
+
+### Privacy notice
+
+When the user provides local files, **MUST** inform them once per session:
+
+> Your files will be uploaded to fal.ai's CDN and become publicly accessible URLs. Do not use sensitive or private images unless you accept this.
+
+**MUST NOT** upload without informing the user.
 
 ## Lip-sync from audio
 

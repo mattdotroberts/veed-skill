@@ -7,6 +7,24 @@ metadata:
 
 # Error Handling
 
+## System dependency checks
+
+Run these checks **before** any API calls. If any tool is missing, tell the user and stop:
+
+```bash
+for cmd in curl jq file; do
+  if ! command -v "$cmd" &> /dev/null; then
+    echo "Required command not found: $cmd"
+  fi
+done
+```
+
+| Command | Purpose | Install (macOS) | Install (Ubuntu/Debian) |
+|---|---|---|---|
+| `curl` | HTTP requests to fal.ai API | `brew install curl` | `apt install curl` |
+| `jq` | JSON parsing of API responses | `brew install jq` | `apt install jq` |
+| `file` | MIME type detection for uploads | Pre-installed on macOS | `apt install file` |
+
 ## Input validation
 
 Run these checks **before** making any API calls:
@@ -20,6 +38,8 @@ fi
 ```
 
 If missing, show setup instructions and stop. See SKILL.md prerequisites.
+
+**Security best practice**: Recommend users create a dedicated, revocable API key for this skill rather than reusing a primary key. Keys can be managed at https://fal.ai/dashboard/keys.
 
 ### Image format
 

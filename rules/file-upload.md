@@ -9,6 +9,14 @@ metadata:
 
 The Fabric API requires publicly accessible URLs for image and audio inputs. When the user provides a local file path, upload it to fal.ai's CDN first.
 
+## ⚠️ Privacy notice
+
+Uploaded files become **publicly accessible URLs** on fal.ai's CDN. Before uploading for the first time in a session, **MUST** warn the user:
+
+> Your files will be uploaded to fal.ai's CDN and become publicly accessible URLs. Do not use sensitive or private images unless you accept this.
+
+**MUST NOT** upload without informing the user. Only warn once per session — no need to repeat on subsequent uploads.
+
 ## Detecting local files
 
 A local file path is anything that is NOT a URL (does not start with `http://` or `https://`). Examples:

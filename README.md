@@ -45,6 +45,10 @@ Once installed, use it in Claude Code by mentioning "veed", "fabric", or "talkin
 
 > "Create a fabric video from photo.jpg and voiceover.mp3"
 
+## Privacy
+
+When you provide local files, they are uploaded to fal.ai's CDN and become **publicly accessible URLs**. The skill will warn you before the first upload. Do not use sensitive or private images unless you accept this. Review [fal.ai's privacy policy](https://fal.ai/privacy) for details on data retention.
+
 ## Pricing
 
 Charged per second of generated video by fal.ai:
